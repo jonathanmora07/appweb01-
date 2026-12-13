@@ -22,15 +22,15 @@ def productos():
 
 @app.route('/conectar_bd', methods=['POST'])
 def conectar_bd():
-    if ConexionBD().conectar():
+    bd = ConexionBD()
+    if bd.conectar():
+        bd.desconectar()
         return render_template('index.html', titulo='Home',
-        mensaje='Bienvenido a la página de inicio')
+                               mensaje='Bienvenido a la página de inicio')
     else:
         return render_template('errorbd.html', titulo='Error',
-                mensaje='No se pudo conectar a la base de datos') 
-
-
-
+                               mensaje='No se pudo conectar a la base de datos')
+ 
 
 if __name__ == '__main__':
     app.run(debug=True,port=5050) 
