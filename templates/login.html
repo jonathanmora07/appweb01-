@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}Iniciar Sesión - Mi Empresa{% endblock %}
+
+{% block content %}
+  <div class="row justify-content-center mt-5">
+    <div class="col-md-5 col-lg-4">
+      <div class="card shadow-sm">
+        <div class="card-header bg-dark text-white text-center">
+          <h4 class="mb-0">Iniciar Sesión</h4>
+        </div>
+        <div class="card-body p-4">
+          <form action="{{ url_for('login') }}" method="POST">
+            <div class="mb-3">
+              <label for="nickname" class="form-label">Usuario (Nickname)</label>
+              <input
+                type="text"
+                class="form-control"
+                id="nickname"
+                name="nickname"
+                maxlength="15"
+                placeholder="Ingresa tu usuario"
+                required
+                autofocus
+              />
+            </div>
+
+            <div class="mb-3">
+              <label for="password" class="form-label">Contraseña</label>
+              <input
+                type="password"
+                class="form-control"
+                id="password"
+                name="password"
+                maxlength="10"
+                placeholder="Ingresa tu contraseña"
+                required
+              />
+            </div>
+
+            <div class="d-grid">
+              <button type="submit" class="btn btn-primary">Ingresar</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %} 
