@@ -1,6 +1,21 @@
-# Instrucciones para el proyecto 
-## Aplicacion web con python - Flask  
+# Instrucciones para el proyecto. 
+## Aplicacion web con python - Flask - Booststrap - PostgreSQL
 
-# Dependencias 
+### Dependencias a usar y bibliotecas.
 Utilizar archivo requirements.txt 
-    pip install -r requimerents.txt 
+Utilizar bibliotecas como:
+blinker==1.9.0
+click==8.5.0
+dotenv==0.9.9
+Flask==3.1.3
+itsdangerous==2.2.0
+Jinja2==3.1.6
+MarkupSafe==3.0.4
+psycopg==3.3.9
+psycopg-binary==3.3.9
+python-dotenv==1.2.4
+typing_extensions==4.16.0
+tzdata==2026.6
+Werkzeug==3.1.9
+
+# Fase 1 del proyecto.

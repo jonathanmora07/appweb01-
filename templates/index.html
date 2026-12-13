@@ -1,10 +1,13 @@
-{% extends 'layout.html' %}
+{% extends 'base.html' %}
+
+{% block title %}{{ titulo or 'Inicio' }} - Mi Empresa{% endblock %}
 
 {% block content %}
-  <div class="container-fluid">
-    <h1>UDL-ICO</h1>
-    # agregar codigo cards de bootstrap
-    <p>Hola, {{ mensaje }}</p>
-    <p>Esta es un pagina de prueba de Flask</p>
+  <div class="p-4 bg-light rounded-3 border">
+    <h1 class="display-5 fw-bold">Mi empresa.</h1>
+    <p class="lead">Hola Bienvenido {{ mensaje }}</p>
+    <hr class="my-4">
+    <p>Bienvenido a la página principal de Mi Empresa.</p>
   </div>
 {% endblock %}
+ 

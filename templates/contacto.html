@@ -1,9 +1,13 @@
-{% extends 'layout.html' %}
+{% extends 'base.html' %}
+
+{% block title %}Contacto - Mi Empresa{% endblock %}
 
 {% block content %}
-  <div class="container-fluid">
-    <h1>Contacto</h1>
-    <p>{{ mensaje }}</p>
-    <p>Contáctanos para más información.</p>
-  </div>
-{% endblock %}
+  <h1>Contacto</h1>
+  <p>{{ mensaje }}</p>
+  <p>Contáctanos para más información.</p>
+  <p>Correo electrónico: <a href="mailto:info@miempresa.com">72429leo@universidaddeleon.edu.mx</a></p>
+  <p>Teléfono: +52 477 169 05 38</p>
+  <p>Dirección: Loma del Rio #544 col Medina.</p>
+  
+{% endblock %} 

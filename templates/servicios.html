@@ -1,18 +1,16 @@
-{% extends 'layout.html' %}
+{% extends 'base.html' %}
+
+{% block title %}Servicios - Mi Empresa{% endblock %}
 
 {% block content %}
-  <div class="container-fluid">
-    <h1>Servicios</h1>
-    <p>{{ mensaje }}</p>
-    <div class="card" style="width: 18rem;">
-      <img src="..." class="card-img-top" alt="..." />
-      <div class="card-body">
-        <h5 class="card-title">Card title</h5>
-        <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
-        <a href="#" class="btn btn-primary">Go somewhere</a>
+  <h1>Servicios</h1>
+  <p>{{ mensaje }}</p>
+  <div class="card mb-3" style="width: 18rem;">
+    <img src="{{ url_for('static', filename='css/img/calavera.jpg') }}" class="card-img-top" alt="Servicios UDL-ICO" />
+    <div class="card-body">
+      <h5 class="card-title">Servicios UDL-ICO</h5>
+      <p class="card-text">Bienvenido a nuestra página de servicios de UDL-ICO. Estos son los servicios que ofrecemos.</p>
+      <a href="{{ url_for('contacto') }}" class="btn btn-primary">Contáctanos</a>   
       </div>
-    </div>
-    <p>Bienvenido a nuestra página de servicios de UDL-ICO.</p>
-    <p>Estos son los servicios que ofrecemos.</p>
   </div>
-{% endblock %}
+  {% endblock %}  

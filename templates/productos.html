@@ -1,13 +1,13 @@
-{% extends 'layout.html' %}
+{% extends 'base.html' %}
+
+{% block title %}Productos - Mi Empresa{% endblock %}
 
 {% block content %}
-  <div class="container-fluid">
-    <h1>Productos</h1>
-    <p>{{ mensaje }}</p>
-    <p>Estos son los productos que ofrecemos.</p>
-  </div>
+  <h1>Productos</h1>
+  <p>{{ mensaje }}</p>
+  <p>Estos son los productos que ofrecemos.</p>
 
-  <div id="carouselExampleControls" class="carousel slide" data-ride="carousel">
+  <div id="carouselExampleControls" class="carousel slide" data-bs-ride="carousel">
     <div class="carousel-inner">
       <div class="carousel-item active">
         <img src="{{ url_for('static', filename='css/img/productos/pan de muerto.jpg') }}" class="d-block w-100" alt="Pan de muerto" />
@@ -16,13 +16,13 @@
         <img src="{{ url_for('static', filename='css/img/productos/vasos dia de muertos.png') }}" class="d-block w-100" alt="Vasos de Día de Muertos" />
       </div>
     </div>
-    <button class="carousel-control-prev" type="button" data-target="#carouselExampleControls" data-slide="prev">
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleControls" data-bs-slide="prev">
       <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-      <span class="sr-only">Previous</span>
+      <span class="visually-hidden">Anterior</span>
     </button>
-    <button class="carousel-control-next" type="button" data-target="#carouselExampleControls" data-slide="next">
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleControls" data-bs-slide="next">
       <span class="carousel-control-next-icon" aria-hidden="true"></span>
-      <span class="sr-only">Next</span>
+      <span class="visually-hidden">Siguiente</span>
     </button>
   </div>
-{% endblock %}
+{% endblock %} 
