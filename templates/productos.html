@@ -26,3 +26,81 @@
     </button>
   </div>
 {% endblock %} 
+
+{% extends 'base.html' %}
+
+{% block title %}Productos - Mi Empresa{% endblock %}
+
+{% block content %}
+  <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+    <h1 class="mb-0">Catálogo de Productos</h1>
+    <a href="#" class="btn btn-success">
+      + Nuevo producto
+    </a>
+  </div>
+
+  <!-- Formulario de búsqueda por clave -->
+  <div class="card mb-4 shadow-sm">
+    <div class="card-body">
+      <form action="{{ url_for('productos') }}" method="GET" class="row g-2 align-items-center">
+        <div class="col-sm-8 col-md-5">
+          <input
+            type="text"
+            name="clave"
+            class="form-control"
+            maxlength="6"
+            placeholder="Buscar producto por clave (ej. PRD001)..."
+            value="{{ clave_busqueda or '' }}"
+          />
+        </div>
+        <div class="col-auto">
+          <button type="submit" class="btn btn-primary">Buscar</button>
+          {% if clave_busqueda %}
+            <a href="{{ url_for('productos') }}" class="btn btn-outline-secondary">Ver todos</a>
+          {% endif %}
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Tabla de productos o alerta informativa -->
+  {% if productos %}
+    <div class="table-responsive shadow-sm rounded">
+      <table class="table table-striped table-hover align-middle mb-0">
+        <thead class="table-dark">
+          <tr>
+            <th>Clave</th>
+            <th>Descripción</th>
+            <th>Unidad</th>
+            <th class="text-end">Precio</th>
+            <th class="text-center">Existencia</th>
+            <th class="text-center">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for p in productos %}
+            <tr>
+              <td class="fw-bold">{{ p.clave }}</td>
+              <td>{{ p.descripcion }}</td>
+              <td>{{ p.unidad }}</td>
+              <td class="text-end">${{ "{:,.2f}".format(p.precio|float) }}</td>
+              <td class="text-center">{{ p.existencia }}</td>
+              <td class="text-center">
+                <button type="button" class="btn btn-warning btn-sm">Editar</button>
+                <button type="button" class="btn btn-danger btn-sm">Eliminar</button>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="alert alert-info" role="alert">
+      {% if clave_busqueda %}
+        No se encontró ningún producto con la clave <strong>{{ clave_busqueda }}</strong>.
+      {% else %}
+        No hay productos registrados en el inventario todavía.
+      {% endif %}
+    </div>
+  {% endif %}
+{% endblock %}

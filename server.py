@@ -5,6 +5,7 @@ from dotenv import load_dotenv
 
 from modelo.conexion.conexionbd import ConexionBD
 from modelo.dao.usuario_dao import UsuarioDAO
+from modelo.dao.producto_dao import ProductoDAO 
 
 load_dotenv(override=True)
 

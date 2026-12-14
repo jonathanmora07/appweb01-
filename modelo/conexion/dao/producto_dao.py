@@ -1,5 +1,9 @@
 from decimal import Decimal
+
+from flask import app, flash, render_template, request
 from modelo.conexion.conexionbd import ConexionBD
+from server import login_required
+from server import login_required
 
 
 class ProductoDAO:
@@ -123,3 +127,24 @@ class ProductoDAO:
             raise
         finally:
             bd.desconectar() 
+@app.route("/productos")
+@login_required
+def productos():
+            clave_busqueda = request.args.get("clave", "").strip()
+            lista_productos = []
+
+try:
+        producto_dao = ProductoDAO()
+        if clave_busqueda:
+            encontrado = producto_dao.buscar(clave_busqueda)
+            if encontrado:
+                lista_productos = [encontrado]
+        else:
+            lista_productos = producto_dao.consultar()
+except Exception as e:
+        flash(f"Error al consultar productos: {e}", "danger")
+
+        return render_template(
+            "productos.html",
+            productos=lista_productos,
+            clave_busqueda=clave_busqueda,) 
