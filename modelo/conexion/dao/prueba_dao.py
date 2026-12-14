@@ -1,4 +1,4 @@
-from modelo.dao.producto_dao import ProductoDAO
+from modelo.conexion.dao.producto_dao import ProductoDAO
 
 
 def main():
